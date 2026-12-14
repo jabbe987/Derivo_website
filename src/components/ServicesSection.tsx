@@ -1,12 +1,14 @@
 import type { Language } from "@/lib/i18n";
 import starkstadLogo from "@/assets/Starkstad.jpeg";
 import vaVerktygetLogo from "@/assets/VA_Verktyget_Svart.jpeg";
+import pluvioFlowLogo from "@/assets/PF_logo_deepblue_hogupplost.png";
 import { translations } from "@/lib/translations";
 
 const partnerLogos = [
   {
     src: starkstadLogo,
     alt: "Starkstad",
+    href: "https://starkstad.com/",
     width: 1265,
     height: 296,
     className: "w-4/5 max-w-[180px]",
@@ -14,8 +16,17 @@ const partnerLogos = [
   {
     src: vaVerktygetLogo,
     alt: "VA Verktyget",
+    href: "https://va-verktyget.se/",
     width: 1600,
     height: 460,
+    className: "w-full max-w-[240px]",
+  },
+  {
+    src: pluvioFlowLogo,
+    alt: "PluvioFlow",
+    href: "https://www.pluvioflow.com/",
+    width: 3000,
+    height: 600,
     className: "w-full max-w-[240px]",
   },
 ] as const;
@@ -80,15 +91,10 @@ const ServicesSection = ({ language }: { language: Language }) => {
             </h3>
             <ul
               role="list"
-              className="mx-auto grid w-full min-w-0 max-w-[720px] list-none grid-cols-2"
+              className="mx-auto grid w-full min-w-0 max-w-[720px] list-none grid-cols-1 sm:grid-cols-3"
             >
-              {partnerLogos.map((logo, index) => (
-                <li
-                  key={logo.src}
-                  className={`flex min-h-[88px] min-w-0 items-center justify-center px-3 sm:min-h-[104px] sm:px-6 ${
-                    index > 0 ? "border-l border-border" : ""
-                  }`}
-                >
+              {partnerLogos.map((logo, index) => {
+                const image = (
                   <img
                     src={logo.src}
                     alt={logo.alt}
@@ -97,8 +103,28 @@ const ServicesSection = ({ language }: { language: Language }) => {
                     loading="lazy"
                     className={`h-auto object-contain ${logo.className}`}
                   />
-                </li>
-              ))}
+                );
+
+                return (
+                  <li
+                    key={logo.src}
+                    className={`flex min-h-[88px] min-w-0 items-center justify-center px-3 sm:min-h-[104px] sm:px-6 ${
+                      index > 0 ? "border-t border-border sm:border-l sm:border-t-0" : ""
+                    }`}
+                  >
+                    {logo.href ? (
+                      <a
+                        href={logo.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-[88px] w-full items-center justify-center rounded-md transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-[104px]"
+                      >
+                        {image}
+                      </a>
+                    ) : image}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
