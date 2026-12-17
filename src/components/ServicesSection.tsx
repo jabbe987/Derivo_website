@@ -2,8 +2,11 @@ import type { Language } from "@/lib/i18n";
 import starkstadLogo from "@/assets/Starkstad.jpeg";
 import vaVerktygetLogo from "@/assets/VA_Verktyget_Svart.jpeg";
 import pluvioFlowLogo from "@/assets/PF_logo_deepblue_hogupplost.png";
+import hydrosolviaLogo from "@/assets/hydrosolvia.svg";
+import walanVaLogo from "@/assets/Walan_VA_logotyp.svg";
 import { translations } from "@/lib/translations";
 
+// Individual heights compensate for whitespace inside each file (~24px visible logo).
 const partnerLogos = [
   {
     src: starkstadLogo,
@@ -11,7 +14,7 @@ const partnerLogos = [
     href: "https://starkstad.com/",
     width: 1265,
     height: 296,
-    className: "w-4/5 max-w-[180px]",
+    className: "h-[44px]",
   },
   {
     src: vaVerktygetLogo,
@@ -19,7 +22,7 @@ const partnerLogos = [
     href: "https://va-verktyget.se/",
     width: 1600,
     height: 460,
-    className: "w-full max-w-[240px]",
+    className: "h-[60px]",
   },
   {
     src: pluvioFlowLogo,
@@ -27,7 +30,23 @@ const partnerLogos = [
     href: "https://www.pluvioflow.com/",
     width: 3000,
     height: 600,
-    className: "w-full max-w-[240px]",
+    className: "h-[44px]",
+  },
+  {
+    src: hydrosolviaLogo,
+    alt: "Hydrosolvia",
+    href: undefined,
+    width: 788,
+    height: 147,
+    className: "h-[34px]",
+  },
+  {
+    src: walanVaLogo,
+    alt: "Walan VA",
+    href: "https://walanva.se/",
+    width: 697,
+    height: 131,
+    className: "h-[30px]",
   },
 ] as const;
 
@@ -81,7 +100,7 @@ const ServicesSection = ({ language }: { language: Language }) => {
           <div
             role="group"
             aria-labelledby="services-partners-title"
-            className="mx-auto mt-14 grid w-full max-w-3xl gap-6 rounded-2xl border border-border bg-card p-6 sm:gap-8 sm:p-8"
+            className="mx-auto mt-14 grid w-full gap-6 rounded-2xl border border-border bg-card p-6 sm:gap-8 sm:p-8"
           >
             <h3
               id="services-partners-title"
@@ -91,7 +110,7 @@ const ServicesSection = ({ language }: { language: Language }) => {
             </h3>
             <ul
               role="list"
-              className="mx-auto grid w-full min-w-0 max-w-[720px] list-none grid-cols-1 sm:grid-cols-3"
+              className="mx-auto grid w-full min-w-0 list-none grid-cols-1 sm:grid-cols-2 lg:grid-cols-5"
             >
               {partnerLogos.map((logo, index) => {
                 const image = (
@@ -101,16 +120,16 @@ const ServicesSection = ({ language }: { language: Language }) => {
                     width={logo.width}
                     height={logo.height}
                     loading="lazy"
-                    className={`h-auto object-contain ${logo.className}`}
+                    className={`w-auto max-w-full object-contain ${logo.className}`}
                   />
                 );
 
                 return (
                   <li
                     key={logo.src}
-                    className={`flex min-h-[88px] min-w-0 items-center justify-center px-3 sm:min-h-[104px] sm:px-6 ${
-                      index > 0 ? "border-t border-border sm:border-l sm:border-t-0" : ""
-                    }`}
+                    className={`flex min-h-[88px] min-w-0 items-center justify-center border-border px-3 sm:min-h-[104px] sm:px-4 lg:border-t-0 ${
+                      index > 0 ? "border-t lg:border-l" : ""
+                    } ${index < 2 ? "sm:border-t-0" : ""} ${index % 2 === 1 ? "sm:border-l" : ""}`}
                   >
                     {logo.href ? (
                       <a
