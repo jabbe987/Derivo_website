@@ -1,4 +1,5 @@
-import { Linkedin, Mail, Phone } from "lucide-react";
+import { ChevronDown, Linkedin, Mail, Phone } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import type { Language } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
 
@@ -20,11 +21,11 @@ const TeamSection = ({ language }: { language: Language }) => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid items-start md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {team.members.map((member, index) => (
-            <div
+            <Collapsible
               key={member.name}
-              className="bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 flex flex-col h-full"
+              className="bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 flex flex-col"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="relative h-80 overflow-hidden">
@@ -69,14 +70,23 @@ const TeamSection = ({ language }: { language: Language }) => {
                   </h3>
                   <p className="text-primary-foreground/80 font-medium">{member.role}</p>
                 </div>
+                <CollapsibleTrigger
+                  className="group/trigger absolute inset-0 w-full cursor-pointer rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                >
+                  <span className="sr-only group-data-[state=open]/trigger:hidden">
+                    {team.showBioLabel} {member.name}
+                  </span>
+                  <span className="sr-only hidden group-data-[state=open]/trigger:inline">
+                    {team.hideBioLabel} {member.name}
+                  </span>
+                  <span className="absolute right-4 top-4 rounded-full bg-primary/80 p-2 text-primary-foreground">
+                    <ChevronDown aria-hidden="true" className="h-5 w-5 transition-transform group-data-[state=open]/trigger:rotate-180" />
+                  </span>
+                </CollapsibleTrigger>
               </div>
 
-              <div className="p-6 flex flex-1 flex-col">
-                <p className="text-muted-foreground text-sm leading-relaxed min-h-48 mb-3">
-                  {member.bio}
-                </p>
-
-                <div className="space-y-3 mt-auto">
+              <div className="p-6">
+                <div className="space-y-3">
                   <a
                     href={`mailto:${member.email}`}
                     className="flex items-center gap-3 text-foreground hover:text-accent transition-colors"
@@ -111,8 +121,13 @@ const TeamSection = ({ language }: { language: Language }) => {
                     <span className="text-sm">LinkedIn</span>
                   </a>
                 </div>
+                <CollapsibleContent>
+                  <p className="mt-5 border-t border-border pt-5 text-muted-foreground text-sm leading-relaxed">
+                    {member.bio}
+                  </p>
+                </CollapsibleContent>
               </div>
-            </div>
+            </Collapsible>
           ))}
         </div>
 

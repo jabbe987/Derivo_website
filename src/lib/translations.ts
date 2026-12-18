@@ -50,6 +50,8 @@ export type SiteTranslation = {
     storyTitle: string;
     storyText: string;
     linkedinComingSoon: string;
+    showBioLabel: string;
+    hideBioLabel: string;
     members: Array<{
       name: string;
       role: string;
@@ -227,6 +229,8 @@ export const translations: Record<Language, SiteTranslation> = {
       storyText:
         "Filip och Anton har känt varandra sedan barndomen i Västerås. Under uppväxten hade vi båda en tydlig ambition att en dag bygga något eget. När Filip senare började jobba i VA- och dagvattenprojekt blev det snabbt tydligt hur stor skillnad ett bra beslutsunderlag kan göra – men också hur ofta arbetet fastnar i rutin: \"så här har vi alltid gjort\". Inte för att någon vill leverera dåligt, utan för att tid, processer och standardmallar ibland styr mer än platsens behov. Samtidigt ökade trycket i projekten: fler krav, mer klimatpåverkan och större konsekvenser när man tar fel beslut tidigt.\n\nIdén om Derivo tog form när Filip flyttade tillbaka till Västerås efter studierna i Lund. Vi började skissa på hur ett mindre bolag skulle kunna jobba annorlunda: mer metodiskt, mer transparent och mer fokuserat på att faktiskt hjälpa beställaren framåt – inte bara leverera en rapport.\n\nDet blev starten på Derivo. Vi vill att varje uppdrag ska kännas tydligt, genomtänkt och användbart – och att det ska vara lätt för beställaren att förstå vad som är viktigt och varför. Med tiden har det blivit tydligt att mark och vatten ofta behöver hanteras tillsammans och därför bygger vi Derivo för att kunna ta ett samordnat grepp när projektet kräver det.",
       linkedinComingSoon: "LinkedIn kommer snart",
+      showBioLabel: "Visa mer om",
+      hideBioLabel: "Visa mindre om",
       members: [
         {
           name: "Anton Nilsson",
@@ -467,6 +471,8 @@ export const translations: Record<Language, SiteTranslation> = {
       storyText:
         "Filip and Anton have known each other since childhood in Västerås. Growing up, we both had a clear ambition to one day build something of our own. When Filip later began working on water and stormwater projects, it quickly became clear how much impact solid groundwork can have on decisions – but also how often the work gets stuck in routine: \"this is how we have always done it.\" Not because anyone wants to deliver poor results, but because time, processes and standard templates sometimes shape the outcome more than the needs of the site. At the same time, the pressure on projects increased: more requirements, greater climate impact and bigger consequences when the wrong decisions are made early.\n\nThe idea for Derivo took shape when Filip moved back to Västerås after his studies in Lund. We started sketching out how a smaller company could work differently: more methodically, more transparently and more focused on actually helping the client move forward – not just delivering a report.\n\nThat became the start of Derivo. We want every assignment to feel clear, well thought through and useful – and we want it to be easy for the client to understand what matters and why. Over time, it has become clear that land and water often need to be handled together, which is why we are building Derivo to take a coordinated approach when a project requires it.",
       linkedinComingSoon: "LinkedIn coming soon",
+      showBioLabel: "Show more about",
+      hideBioLabel: "Show less about",
       members: [
         {
           name: "Anton Nilsson",
