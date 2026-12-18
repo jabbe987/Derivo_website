@@ -1,7 +1,7 @@
 import { BarChart3, BookOpenCheck, Brain, CloudRain, Clock, Droplets, Eye, Handshake, Layers, Leaf, MessageCircle, RefreshCw, Ruler, Shield, Sprout, Target, type LucideIcon } from "lucide-react";
 import filipProfil from "@/assets/filipProfil2.png";
 import antonProfil from "@/assets/antonProfil.png";
-import jakobProfil from "@/assets/jakobProfil.png";
+import jakobProfil from "@/assets/jakobProfil-web.svg";
 import type { Language } from "@/lib/i18n";
 
 export type SiteTranslation = {
@@ -254,7 +254,7 @@ export const translations: Record<Language, SiteTranslation> = {
           email: "jakob@derivo.se",
           phone: "+46 73 980 74 02",
           linkedin: "https://www.linkedin.com/in/jakob-%C3%B6sterlund-0a49902b0/",
-          bio: "Jakob är civilingenjörsstudent i informationsteknologi med inriktning mot mjukvaruutveckling. Han driver förbättringar inom system, webb och digitala arbetsflöden och bidrar med teknisk problemlösning, struktur och innovation inom digitala lösningar.",
+          bio: "Jakob har en bakgrund inom informationsteknologi med inriktning mot mjukvaruutveckling. Han ansvarar för Derivos IT-infrastruktur, servermiljöer och digitala system samt arbetar med utveckling, automatisering och effektivisering av digitala arbetsflöden.",
           image: jakobProfil,
           imagePosition: "center",
         },
@@ -494,7 +494,7 @@ export const translations: Record<Language, SiteTranslation> = {
           email: "jakob@derivo.se",
           phone: "+46 73 980 74 02",
           linkedin: "https://www.linkedin.com/in/jakob-%C3%B6sterlund-0a49902b0/",
-          bio: "Jakob is an engineering student in information technology specializing in software development. He drives improvements across systems, web and digital workflows and contributes technical problem solving, structure and innovation in digital solutions.",
+          bio: "Jakob has a background in information technology with a focus on software development. He is responsible for Derivo's IT infrastructure, server environments and digital systems, and works on development, automation and improving the efficiency of digital workflows.",
           image: jakobProfil,
           imagePosition: "center",
         },
